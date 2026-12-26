@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/sport-javelin-distance-001"
+version = "0.1.0"
+description = "Estimate the official distance of each of three javelin throws from silent clips ending at release"
+keywords = ["vle", "sport", "javelin", "release velocity", "distance estimation", "projectile motion"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D07 Competitive Sports"
+capability = "III. Super-Decoding"
+modality = "silent_video"
+source_platform = "leichtathletik.de, X (STN LIVE broadcast)"
+source_id = "DLV-22452,X-1928278551981158679,DLV-22736"
+source_license = "Third-party broadcast terms apply. Build-time references only. No grant to redistribute media or images. See NOTICE."
+face_policy = "public_broadcast_exception"
+audio_removed = true
+# Q1 is the primary stream. Duration is the sum across the three questions.
+video_resolution = "960x720"
+video_fps = 50
+video_duration_sec = 13.493333
+clip_specs = ["q1: 960x720, 252 frames at 50 fps", "q2: 960x720, 106 frames at 30 fps", "q3: 1440x1080, 246 frames at 50 fps"]
+reward_rule = "Binary. All three official attempt distances must be within 2.00 m inclusive, without rounding. Missing, malformed or extra answers fail."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 900
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

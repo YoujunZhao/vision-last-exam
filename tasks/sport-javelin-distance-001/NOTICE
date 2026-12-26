@@ -1,0 +1,21 @@
+The task contains code, mark annotations, source references and masking
+coordinates. Git contains no recording, audio, still frame or container.
+The code license does not extend to third-party footage.
+
+Q1 and Q3 reference the German Athletics Association (DLV) video archive.
+https://www.leichtathletik.de/impressum describes the copyright terms,
+including restrictions on changes to videos.
+Q2 references STN LIVE coverage posted by Farid Khan on X.
+https://x.com/_FaridKhan/status/1928278551981158679
+
+The preparation code retrieves the public recordings at build time and
+creates short, silent, masked excerpts. Use only where permitted for the
+intended research evaluation. No separate permission to modify or
+redistribute the recordings, derivatives or built image is asserted.
+The build uses the original hosts outside the usual VLE large-media
+mirror. This needs maintainer review along with the applicable rights
+before adoption or mirroring.
+
+The masking targets the thrower, bibs and broadcast graphics. Spectators,
+officials, logos and venue details can remain visible. The task requires no
+identification of people. See authoring/PROVENANCE.md for shot references.

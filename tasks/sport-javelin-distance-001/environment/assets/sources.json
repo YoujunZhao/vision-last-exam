@@ -1,0 +1,38 @@
+{
+  "q1": {
+    "url": "https://www.leichtathletik.de/fileadmin/user_upload/02_TV/2022/DM_U23_Wattenscheid/mU23_Speer-2.mp4",
+    "size": 9173049,
+    "sha256": "ba2b9c433dea1fdeb3fd23db147df4918f60ecac12afcf8a2fad365aa69bec48",
+    "frames": [
+      0,
+      251
+    ],
+    "fps": 50,
+    "width": 1280,
+    "height": 720
+  },
+  "q2": {
+    "url": "https://video.twimg.com/amplify_video/1928277839037480960/vid/avc1/1276x720/Y-CTV2C-rasDWuLI.mp4?tag=21",
+    "size": 4444511,
+    "sha256": "d8f1e9d344483151f0c57be749780ad1ade82996b03eaad80ddc3a8928457fcf",
+    "frames": [
+      0,
+      105
+    ],
+    "fps": 30,
+    "width": 1276,
+    "height": 720
+  },
+  "q3": {
+    "url": "https://www.leichtathletik.de/fileadmin/user_upload/02_TV/2023/DM_Jugend_U20-U18/mU18_Speer.mp4",
+    "size": 29464179,
+    "sha256": "93eaa304c7d7782e099cf3b1386847c8b8f4aa37db273719bfaefc6e27820e3c",
+    "frames": [
+      75,
+      320
+    ],
+    "fps": 50,
+    "width": 1920,
+    "height": 1080
+  }
+}
