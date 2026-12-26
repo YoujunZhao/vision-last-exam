@@ -12,6 +12,18 @@ All three submitted within the 90-minute individual limit. The local macOS comma
 
 The combined task uses a single two-hour budget and a three-key answer. Replaying these three estimates yields reward 0. These estimates come from separate sessions. No independent human solve is claimed. These trials do not establish a unique physical reconstruction or calibrate the tolerance.
 
+## Combined video pilot
+
+GPT-6.1 Sol High received the three masked files together in a clean working directory. It used the combined instruction with relative paths and the same local-only restrictions, with a shared 7200 s limit. The model extracted contact sheets and release frames with OpenCV. Its valid answer arrived after 152 s. The submitted verifier returned reward 0.
+
+| Question | Estimate (m) | Absolute error (m) | Within 2 m |
+| --- | ---: | ---: | --- |
+| Q1 | 79.80 | 7.10 | No |
+| Q2 | 77.50 | 8.84 | No |
+| Q3 | 84.80 | 16.57 | No |
+
+These local CLI runs provide preliminary difficulty evidence. They do not distinguish limits of visual reasoning from ambiguity in the observations. No official leaderboard run is claimed.
+
 ## Text-only control
 
 A separate GPT-6.1 Sol High session received the combined instruction with local relative paths and a note to make best guesses without any videos. It chose 83 m for each question. The submitted verifier gave this control zero out of three and reward 0.
