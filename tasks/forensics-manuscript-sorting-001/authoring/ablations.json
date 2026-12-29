@@ -1,0 +1,27 @@
+{
+  "instruction_only": {
+    "reward": 0,
+    "correct_assignments": 10,
+    "correct_batches": 0
+  },
+  "no_media": {
+    "reward": 0,
+    "correct_assignments": 9,
+    "correct_batches": 0
+  },
+  "RGB_quantiles_with_balanced_assignment": {
+    "reward": 0,
+    "correct_assignments": 13,
+    "correct_batches": 0
+  },
+  "JPEG_error_level_with_balanced_assignment": {
+    "reward": 0,
+    "correct_assignments": 6,
+    "correct_batches": 0,
+    "submitted": {
+      "I": "DBDBDCCBAAAC",
+      "II": "DDBADBCBCACA",
+      "III": "CBACCDBBAADD"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "model": "gpt-6.3-astra",
+  "date": "2026-12-29",
+  "mode": "Fresh-context solver. Offline by instruction, no web use reported. No OS-level network isolation or file access tracing for the model run.",
+  "web_search": 0,
+  "limit_minutes": 10,
+  "inputs_sha256_manifest": "1c25b79f1f34cc47ee78f29ab1a6c5401854a5e58a21b175586cd3e2375ae49f",
+  "answer_file_sha256": "bcc9b138b458a39b891a63b0d51c32d5d091a0bf603859d177aea2534c0745af",
+  "submitted": {
+    "I": "AABCDDBBDCAC",
+    "II": "DBCBCAADADCB",
+    "III": "DCCADAABBDCB"
+  },
+  "verifier": {
+    "reward": 0,
+    "correct_assignments": 27,
+    "correct_batches": 0
+  },
+  "reasoning_effort": "xhigh",
+  "model_source": "Codex solver thread metadata and recorded turn context"
+}
