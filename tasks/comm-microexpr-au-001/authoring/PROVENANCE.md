@@ -12,20 +12,18 @@ The supplied videos are silent face crops at source frame rate. Each crop preser
 
 The key uses the gallery AU numbers for events matching the FINAL intervals. Drop side prefixes and compare sets without intensity or ordering. For H, the second worksheet also records an earlier movement at frames 4–7. It is outside this crop.
 
-The oracle replays the key. Redistribution permission is unconfirmed. Do not publish these video files without rights review.
+The oracle replays the key. The source identifiers follow the [MEVIEW source index](https://cmp.felk.cvut.cz/~cechj/ME/links.txt) and the VideoFile column. See NOTICE for individual sources.
 
 ## Local reproduction
 
-The video files are excluded from this draft. Use a locally authorized copy of
-[me-cuts.zip](https://cmp.felk.cvut.cz/~cechj/ME/me-cuts.zip) from the authors.
-From the task directory, in a Python environment with `imageio-ffmpeg==0.6.0`, run
+F and H are included directly. G is from DVTV on Aktuálně.cz, outside the YouTube category. We request review of this hosting arrangement. A separate Docker build stage retrieves the [official source](https://cmp.felk.cvut.cz/~cechj/ME/show_videos/cuts/sub16-2.mp4), checks its SHA-256 against the archive member and reproduces the same 500×500 crop. Only the muted clip enters the final image. Evaluation is offline.
+
+The build checks all 24 decoded YUV420p frames against the pilot. The MP4 container bytes can differ across encoders. The build fails if the source is unavailable or either checksum differs. The procedure below independently verifies all three original pilot files.
+
+Use the authors' [me-cuts.zip](https://cmp.felk.cvut.cz/~cechj/ME/me-cuts.zip). From the task directory, with `imageio-ffmpeg==0.6.0`, run
 
 ```sh
-python3 authoring/prepare.py /path/to/me-cuts.zip environment/assets
+python3 authoring/prepare.py /path/to/me-cuts.zip /path/to/empty-directory
 ```
 
-The script reads only the selected MP4 entries. The reference platform used
-the macOS arm64 FFmpeg 7.1 binary bundled with imageio-ffmpeg. Other builds
-may encode different bytes. The script checks the archive and all output
-hashes against the local pilot before reporting success. Keep the output
-local until redistribution is cleared. Building the image requires these files.
+The reference build used the bundled macOS arm64 FFmpeg 7.1. Other encoders may produce different bytes. The script verifies SHA-256 for the archive and each output against the original pilot files.

@@ -12,9 +12,9 @@ benchmark = "Vision's Last Exam (VLE)"
 domain = "D11 Human Communication"
 capability = "I. Micro-Perception"
 modality = "silent_video"
-source_platform = "MEVIEW"
+source_platform = "YouTube and DVTV/Aktualne.cz via MEVIEW"
 source_id = "sub01-1, sub16-2, sub06-1"
-source_license = "unconfirmed"
+source_license = "F/H: YouTube-Standard-Academic-Research. G: DVTV copyright, upstream access via MEVIEW only, no redistribution grant."
 face_policy = "face_required_physiological"
 audio_removed = true
 # Largest frame and total duration across three files. Per-file values in authoring/PROVENANCE.md.
