@@ -1,0 +1,14 @@
+{
+  "A": {
+    "composer": "Chopin",
+    "work": "Nocturne",
+    "key": "C sharp minor",
+    "ids": ["B49", "KK IVa 16", "WN 37", "No 20", "Op posth", "posth", "posthumous", "Op posthumous", "Lento con gran espressione"]
+  },
+  "B": {
+    "composer": "Chopin",
+    "work": "Prelude",
+    "key": "E minor",
+    "ids": ["Op 28 No 4", "No 4"]
+  }
+}
