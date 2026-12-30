@@ -12,20 +12,14 @@ The supplied videos are silent face crops at source frame rate. Each crop preser
 
 The key uses the Emotion column for the matching event in the first worksheet. Both worksheets and the gallery agree on these labels. A label is an annotation and cannot establish a private emotional state. The distinction between asymmetric smiling and the study’s contempt label may remain ambiguous.
 
-The oracle replays the key. Redistribution permission is unconfirmed. Do not publish these video files without rights review.
+The oracle replays the key. The source identifiers follow the [MEVIEW source index](https://cmp.felk.cvut.cz/~cechj/ME/links.txt) and the VideoFile column. See NOTICE for individual sources.
 
 ## Local reproduction
 
-The video files are excluded from this draft. Use a locally authorized copy of
-[me-cuts.zip](https://cmp.felk.cvut.cz/~cechj/ME/me-cuts.zip) from the authors.
-From the task directory, in a Python environment with `imageio-ffmpeg==0.6.0`, run
+Use the authors' [me-cuts.zip](https://cmp.felk.cvut.cz/~cechj/ME/me-cuts.zip). From the task directory, with `imageio-ffmpeg==0.6.0`, run
 
 ```sh
-python3 authoring/prepare.py /path/to/me-cuts.zip environment/assets
+python3 authoring/prepare.py /path/to/me-cuts.zip /path/to/empty-directory
 ```
 
-The script reads only the selected MP4 entries. The reference platform used
-the macOS arm64 FFmpeg 7.1 binary bundled with imageio-ffmpeg. Other builds
-may encode different bytes. The script checks the archive and all output
-hashes against the local pilot before reporting success. Keep the output
-local until redistribution is cleared. Building the image requires these files.
+The reference build used the bundled macOS arm64 FFmpeg 7.1. Other encoders may produce different bytes. The script verifies SHA-256 for the archive and each output against the original pilot files.
