@@ -1,0 +1,3 @@
+Inspect the three silent 30 fps clips A.mp4, B.mp4 and C.mp4. For each brief facial event, predict the single expression category recorded by the annotators. Compare facial movement over time. Do not identify people or infer their private mental state. Use only these clips.
+
+Choose independently from anger, contempt, disgust, fear, happy, sadness, surprise. Categories may repeat. Return only a UTF-8 JSON object with exactly three keys "A", "B" and "C", each mapped to one lowercase label string. No duplicate keys or additional fields. Maximum 16384 bytes. All three labels must match exactly for reward 1. Otherwise the reward is 0. Write your answer to `/workspace/answer.json`.

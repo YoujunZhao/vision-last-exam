@@ -1,0 +1,40 @@
+schema_version = "1.4"
+artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
+
+[task]
+name = "vle/comm-microexpr-emotion-001"
+version = "0.1.0"
+description = "Match three brief facial events to the expression labels recorded by the annotators."
+keywords = ["vle", "micro-expression", "silent-video", "emotion"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D11 Human Communication"
+capability = "I. Micro-Perception"
+modality = "silent_video"
+source_platform = "MEVIEW"
+source_id = "sub14-1, sub05-2, sub02-1"
+source_license = "unconfirmed"
+face_policy = "face_required_physiological"
+audio_removed = true
+# Largest frame and total duration across three files. Per-file values in authoring/PROVENANCE.md.
+video_resolution = "606x606"
+video_duration_sec = 2.300000
+video_fps = 30
+reward_rule = "1 iff all three category strings match the recorded labels. Otherwise 0."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 900
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
