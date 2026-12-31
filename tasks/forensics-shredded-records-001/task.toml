@@ -7,7 +7,7 @@ artifacts = [
 [task]
 name = "vle/forensics-shredded-records-001"
 version = "0.1.0"
-description = "Reassemble three independent sets of cross-cut handwritten records to recover collaborators, a referenced title and three message fragments."
+description = "Reassemble three independent sets of cross-cut handwritten records to recover collaborators, three handwritten cues and three message fragments."
 keywords = ["vle", "forensics", "document-reassembly", "handwriting", "cross-cut", "multi-image"]
 
 [metadata]
@@ -22,7 +22,7 @@ face_policy = "strict_zero_face"
 audio_removed = true
 image_count = 28
 image_resolution = "4676x3609"
-reward_rule = "1 iff the full collaborator set, single title and all three translated fragments match. Array order is immaterial. Otherwise 0."
+reward_rule = "1 iff the full collaborator set, all three handwritten cues and all three translated fragments match. Array order is immaterial. Otherwise 0."
 
 [agent]
 timeout_sec = 10800

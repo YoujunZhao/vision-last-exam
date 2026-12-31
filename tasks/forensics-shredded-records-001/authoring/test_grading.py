@@ -38,7 +38,8 @@ class Grading(unittest.TestCase):
     def test_normalization(self):
         names = ["  " + name.lower().replace(" ", "   ") for name in GT["collaborators"]]
         parts = [frag.replace('"', '”').lower() for frag in GT["fragments"]]
-        candidate = dict(collaborators=names[::-1], title=GT["title"].upper(),
+        note = {k: v.upper() for k, v in GT["note"].items()}
+        candidate = dict(collaborators=names[::-1], note=note,
                          fragments=parts[::-1])
         self.answer.write_text(json.dumps(candidate))
         self.grade(1)
@@ -46,7 +47,15 @@ class Grading(unittest.TestCase):
     def test_incomplete_or_ambiguous(self):
         names, parts = GT["collaborators"], GT["fragments"]
         for key, guesses in [
-            ("title", ["", None, GT["title"] + " or another", [GT["title"]], True]),
+            ("note", ["", None, True, 1937, [], "Tovarich",
+                      {**GT["note"], "title": "Tovarich"},
+                      {**GT["note"], "year": 1937},
+                      {**GT["note"], "year": "1935"},
+                      {**GT["note"], "surname": "Hitchcock"},
+                      {**GT["note"], "surname": ["Litvak"]},
+                      {**GT["note"], "salutation": "Comrade,"},
+                      {**GT["note"], "salutation": "Hunt"},
+                      {**GT["note"], "surname ": "Litvak"}]),
             ("collaborators", [names[:-1], names + ["Extra"], names[:-1] + [names[0]],
                                [*names[:-1], {}], ", ".join(names), []]),
             ("fragments", [None, parts[:2], parts + ["Extra"], [parts[0]] * 3,
@@ -58,10 +67,35 @@ class Grading(unittest.TestCase):
                     result = self.grade(0)
                     self.assertEqual(result, {k: k != key for k in GT})
 
+    def test_surname_period(self):
+        for value, score in [("Bob C", 1), ("Bob C.", 1), ("  BOB   c.  ", 1),
+                             ("Bob C..", 0), ("Bob C .", 0), ("BobC", 0), ("Bob", 0)]:
+            with self.subTest(value=value):
+                names = [value if x == "Bob C" else x for x in GT["collaborators"]]
+                self.answer.write_text(json.dumps({**GT, "collaborators": names}))
+                self.grade(score)
+        for value in ("P.K.", "PK.", "P K"):
+            names = [value if x == "PK" else x for x in GT["collaborators"]]
+            self.answer.write_text(json.dumps({**GT, "collaborators": names}))
+            self.grade(0)
+
+    def test_note_schema(self):
+        for omit in GT["note"]:
+            note = dict(GT["note"])
+            del note[omit]
+            self.answer.write_text(json.dumps({**GT, "note": note}))
+            self.grade(0)
+        self.answer.write_text(json.dumps(GT).replace('"year":', '"year":"0000","year":'))
+        self.grade(0)
+        legacy = dict(GT)
+        del legacy["note"]
+        self.answer.write_text(json.dumps({**legacy, "title": "Tovarich"}))
+        self.grade(0)
+
     def test_bad_files(self):
         encoded = json.dumps(GT).encode()
         for raw in [b"", b"{", b"[]", b"null", b"{}", b"\xff", b"[" * 2000,
-                    b'{"title":"bad",' + encoded[1:], b'{"other":0,' + encoded[1:],
+                    b'{"note":"bad",' + encoded[1:], b'{"other":0,' + encoded[1:],
                     b" " * 16384 + encoded, encoded + encoded]:
             with self.subTest(data=raw[:32]):
                 self.answer.write_bytes(raw)

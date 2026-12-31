@@ -1,6 +1,7 @@
 """Offline binary scoring for the three shredded records."""
 import argparse
 import json
+import re
 import stat
 import string
 from pathlib import Path
@@ -35,11 +36,18 @@ def normalize(value):
     return " ".join(value.translate(FOLD).split())
 
 
-def same_items(values, expected):
+def collaborator(value):
+    name = normalize(value)
+    if name and re.fullmatch(r"[a-z]+ [a-z]\.", name):
+        return name[:-1]
+    return name
+
+
+def same_items(values, expected, canonicalize=normalize):
     if not isinstance(values, list) or len(values) != len(expected):
         return False
-    items = {normalize(item) for item in values}
-    return len(items) == len(values) and items == set(map(normalize, expected))
+    items = {canonicalize(item) for item in values}
+    return len(items) == len(values) and items == set(map(canonicalize, expected))
 
 
 def evaluate(path, gt):
@@ -50,9 +58,14 @@ def evaluate(path, gt):
         return {"reward": 0, "questions": result, "error": "missing or invalid answer file"}
     if not isinstance(answer, dict) or answer.keys() != gt.keys():
         return {"reward": 0, "questions": result, "error": "wrong top-level schema"}
-    result["title"] = normalize(answer["title"]) == normalize(gt["title"])
-    for key in ("collaborators", "fragments"):
-        result[key] = same_items(answer[key], gt[key])
+    result["collaborators"] = same_items(answer["collaborators"], gt["collaborators"], collaborator)
+    note = answer["note"]
+    result["note"] = (
+        isinstance(note, dict)
+        and note.keys() == gt["note"].keys()
+        and all(normalize(note[k]) == normalize(v) for k, v in gt["note"].items())
+    )
+    result["fragments"] = same_items(answer["fragments"], gt["fragments"])
     return {"reward": int(all(result.values())), "questions": result}
 
 

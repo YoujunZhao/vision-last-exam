@@ -5,7 +5,7 @@ mkdir -p "$workspace"
 cat > "$workspace/answer.json" <<'JSON'
 {
   "collaborators": ["Duck", "Bob C", "George", "DAVE", "PK"],
-  "title": "Tovarich",
+  "note": {"salutation": "Comrade", "year": "1937", "surname": "Litvak"},
   "fragments": ["GNED\"B", "YPROH", "IAS\"SI"]
 }
 JSON
