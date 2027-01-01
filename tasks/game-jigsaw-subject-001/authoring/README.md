@@ -1,5 +1,33 @@
 # Hidden subjects in four jigsaw paintings
 
+## Frontier self-evaluation on the submitted task (§2.2)
+
+**One of two code-enabled visual runs failed.** On the same four-image prompt, `gpt-6.2-sol` high answered A–C correctly but chose sheep for D (3/4, reward 0). The [recorded second view at 9 s](https://dangeng.github.io/visual_anagrams/static/videos/jigsaw/00.mp4#t=9) says puppy, which maps to dog. The other visual run, `gpt-6.3-astra` high, passed (4/4, reward 1). These results were both recorded in the original submission.
+
+Each trial used a fresh Codex CLI 0.166.0 session with code execution and image inspection enabled in an airgapped Docker workspace, network mode none and web_search=0. The no-image row is a leakage control. The four passing single-image trials below were a separate earlier experiment.
+
+### Submitted 48-name prompt
+
+| Run | A | B | C | D | Hits | Reward | Run / show calls | Seconds |
+|---|---|---|---|---|---:|---:|---:|---:|
+| gpt-6.3-astra high | rabbit | Marilyn Monroe | Albert Einstein | dog | 4/4 | 1 | 9 / 6 | 117.1 |
+| gpt-6.2-sol high | rabbit | Marilyn Monroe | Albert Einstein | sheep | 3/4 | 0 | 30 / 15 | 225.5 |
+| gpt-6.2-sol high, no images | Albert Einstein | lion | Marilyn Monroe | elephant | 0/4 | 0 | 1 / 0 | 15.7 |
+
+### Failure analysis and replay
+
+The solver has to distinguish a complete depicted subject from a second one assembled across cell boundaries. In D the dark eye, nose and muzzle are separated in the first view. Approximating interlocking pieces with squares can move fragments of those contours across the cut. Sol inspected candidate reconstructions and returned a valid but incorrect species. Its answer alone cannot tell us whether the mistake was geometric or semantic. With only one run per model and one shared transform, neither the pass nor the failure estimates a general success rate.
+
+The following replays the recorded Sol submission from the task root against the unchanged verifier. It checks the grade independently of the hosted inference service.
+
+```sh
+ws=$(mktemp -d)
+log=$(mktemp -d)
+printf '%s\n' '{"A":"rabbit","B":"Marilyn Monroe","C":"Albert Einstein","D":"sheep"}' > "$ws/answer.json"
+VLE_WORKSPACE_DIR="$ws" VLE_LOG_DIR="$log" bash tests/test.sh
+cat "$log/report.json"
+```
+
 ## Solvability reason
 
 Each source is already a coherent painting, but contours in its interior and edge cells can join into a different subject after rotation. The four boards share one placement rule, so candidate joins can be checked against all four paintings while rejecting any contact that preserves the same two original sides. The source-only audit below finds a single minimum of a specified boundary cost up to global rotation and independently matches the recorded motion. The solver reads the resulting upright subjects against the shared vocabulary, and the four archived reveal captions determine the scored names.
@@ -48,21 +76,11 @@ The no-retained-join condition was identified during author analysis of the reco
 
 This establishes a unique optimum under this cost, not a proof that no other painting can look meaningful. The task grades the authors' recorded second views, not arbitrary alternative artworks or the exact permutation. The search is a concrete geometry shortcut, and naming the resulting images still requires recognition. Code-enabled models can exploit both steps. Generalization to other permutations and resistance to prior exposure to the public gallery remain untested.
 
-## Frontier model self-evaluation and controls
+## Evaluation protocol and controls
 
 The examples are a single puzzle family with one shared transform. The visible source labels are not the targets. All 48 names are available to every key, repetitions are permitted, and uniform independent guessing has probability 1/48^4 = 1/5,308,416. The order was shuffled using Python Random(20270101) from the original 20-person and 28-animal lists. There are no non-image sidecars in the workspace.
 
 Codex CLI 0.166.0 ran each joint trial in a new ephemeral session with high reasoning effort, web search disabled (web_search=0), host shell and memories disabled, and code execution enabled through two local tools for shell commands and image inspection. The hosted inference service was separate from an airgapped Docker workspace (network none, loopback only, no host mounts, 4 CPUs, 8 GiB). The solver received the task text and the four input images as attachments and workspace files. The zero-image control received the same question, an instruction to guess without images and an empty workspace. Only the submitted JSON was graded, after each session ended.
-
-### Submitted 48-name prompt
-
-| Run | A | B | C | D | Hits | Reward | Run / show calls | Seconds |
-|---|---|---|---|---|---:|---:|---:|---:|
-| gpt-6.3-astra high | rabbit | Marilyn Monroe | Albert Einstein | dog | 4/4 | 1 | 9 / 6 | 117.1 |
-| gpt-6.2-sol high | rabbit | Marilyn Monroe | Albert Einstein | sheep | 3/4 | 0 | 30 / 15 | 225.5 |
-| gpt-6.2-sol high, no images | Albert Einstein | lion | Marilyn Monroe | elephant | 0/4 | 0 | 1 / 0 | 15.7 |
-
-Both visual runs used rotated image regions and compared candidate arrangements. Sol submitted a valid vocabulary choice for D, but the species differed from the recorded puppy. This was a semantic miss. The response does not establish whether the error arose in reassembly or recognition. One trial per model cannot estimate a stable failure rate.
 
 The SHA-256 of the submitted instruction is `790bd66e36d4fff530499351e68a2d41e39b40541b8ccc6833b3a4ae74b7ea33`. In row order, the session SHA-256 prefixes are `73bcca94ae728ab5`, `6f7d711a3de2b6a5`, `256aca9626b407af`.
 
