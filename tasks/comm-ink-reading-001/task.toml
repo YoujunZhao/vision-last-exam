@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
+
+[task]
+name = "vle/comm-ink-reading-001"
+version = "0.1.0"
+description = "Read the Chinese expression in each of two handwritten works."
+keywords = ["vle", "transcription", "chinese"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D11 Human Communication"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+image_count = 2
+image_resolution = "417x548, 416x551"
+audio_removed = true
+face_policy = "strict_zero_face"
+source_platform = "ifeng.com"
+source_id = "7mXTcjYsUQV"
+source_license = "Local review only. Redistribution permission has not been established. See NOTICE."
+reward_rule = "Both strings must match after script normalization and removal of punctuation and whitespace. Otherwise 0."
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 60
+environment_mode = "shared"
+user = "root"
